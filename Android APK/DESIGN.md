@@ -211,7 +211,7 @@ GET https://api.taiwanlottery.com/TLCAPIWeB/Lottery/{Endpoint}?period&month=YYYY
 
 ---
 
-## 7. 技術建議（Claude Code 可依實際情況調整）
+## 7. 技術建議（實作時可依實際情況調整）
 
 | 項目 | 建議 |
 |---|---|
