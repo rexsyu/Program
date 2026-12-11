@@ -5,4 +5,3 @@
 - 標 **[未驗證]** 的項目，實作時先確認，不要當成事實
 - App 內不得出現「預測」「必中」「提高中獎率」等用語（見 DESIGN.md §2）
 - 本 repo 為 public：簽章 keystore、密碼、權杖一律放 GitHub Secrets，不可 commit
-- 參考實作在 `rexsyu/Lotto`（Python）

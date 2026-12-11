@@ -24,11 +24,11 @@
 | F5 | 回測 | 用歷史資料驗證任一選號規則，與隨機選號比較 |
 | F6 | 避開熱門組合 | 過濾生日號、連號、圖案等多人會選的組合 |
 | F7 | 隨機選號 | 搭配 F6 過濾條件產生號碼 |
-| F8 | 匯出／匯入 JSON（建議） | 與 `rexsyu/Lotto` 同格式，可備份、換手機 |
+| F8 | 匯出／匯入 JSON | 格式見 §4，用於備份、換手機（取代雲端同步） |
 
-### 待決定
+### 不做
 
-- **是否上傳 GitHub**：建議**不上傳**（資料可隨時從官方重抓，免在手機存 GitHub 權杖）。改用 F8 匯出檔備份即可。若要上傳，見 §8。
+- 不上傳任何伺服器／GitHub：資料可隨時從官方重抓，備份用 F8 匯出檔即可，手機也不必存任何權杖
 
 ---
 
@@ -126,7 +126,7 @@ GET https://api.taiwanlottery.com/TLCAPIWeB/Lottery/{Endpoint}?period&month=YYYY
 
 ## 4. 資料模型
 
-與 `rexsyu/Lotto` 的 JSON 格式**完全相同**（F8 匯出／匯入可互通）：
+每筆開獎記錄的 JSON 格式（F8 匯出／匯入使用此格式，匯出檔為此物件的陣列）：
 
 ```json
 {"game": "大樂透", "game_code": "lotto649", "period": "115000112",
@@ -239,26 +239,7 @@ GET https://api.taiwanlottery.com/TLCAPIWeB/Lottery/{Endpoint}?period&month=YYYY
 
 ---
 
-## 8. （選用）上傳 GitHub
-
-若之後決定要上傳，沿用 `rexsyu/Lotto` 既有流程，App 不需要改 GitHub 端：
-
-- 用 GitHub REST API `PUT /repos/rexsyu/Lotto/contents/inbox/lottery_YYYYMMDD_HHMM.json` 上傳增量檔
-- GitHub Actions 會自動驗證、去重合併到 `data/lottery_all.json`，成功檔移到 `inbox/processed/`、不合格移到 `inbox/rejected/`
-- 權杖：fine-grained token，只授權 `rexsyu/Lotto`、只給 Contents 讀寫；存在 Android Keystore 加密儲存
-
----
-
-## 9. 參考實作（rexsyu/Lotto，Python，已完成）
-
-| 檔案 | 可移植的內容 |
-|---|---|
-| `lottery_common.py` | 彩種定義、驗證規則、合併去重 |
-| `fetch_lottery.py` | 請求標頭、增量／回補邏輯、錯誤處理、`drawNumberSize`／`drawNumberAppear` 解析 |
-| `tests/test_offline.py` | 9 項離線測試，含實測樣本；移植成 Kotlin 單元測試 |
-| `merge_inbox.py`、`.github/workflows/merge-inbox.yml` | GitHub 端合併（僅 §8 用到） |
-
-## 10. 驗收清單
+## 8. 驗收清單
 
 - [ ] 單元測試：§3.2 實測樣本解析正確；§4 驗證規則擋下錯誤號碼；增量失敗不留缺口
 - [ ] 手機行動網路實機：首次完整回補成功，最早日期約 2007-01
@@ -266,4 +247,5 @@ GET https://api.taiwanlottery.com/TLCAPIWeB/Lottery/{Endpoint}?period&month=YYYY
 - [ ] 抽查 3 期以上與官網歷史開獎比對一致（含特別號／第二區）
 - [ ] 回測結果與隨機基準、理論期望值接近（驗證回測本身沒寫錯）
 - [ ] 用固定金鑰簽章的新版可直接覆蓋安裝，資料保留
+- [ ] F8 匯出後解除安裝重裝，再匯入可完整還原
 - [ ] UI 無「預測」「必中」等用語
